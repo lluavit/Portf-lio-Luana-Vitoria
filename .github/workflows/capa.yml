@@ -11,37 +11,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Gerar capa.png 1200x630
+      - name: Gerar capa.png e foto.png
         run: |
           python3 -m pip install --quiet pillow
+          curl -sL 'https://avatars.githubusercontent.com/u/291779788?v=4&s=800' -o foto-original.png
           python3 << 'PY'
           from PIL import Image, ImageDraw, ImageFont
+          foto=Image.open('foto-original.png').convert('RGB')
+          lado=min(foto.size); foto=foto.crop(((foto.width-lado)//2,0,(foto.width+lado)//2,lado))
+          foto.save('foto.png')
           W,H=1200,630
-          img=Image.new('RGB',(W,H),(7,9,15))
-          d=ImageDraw.Draw(img)
+          img=Image.new('RGB',(W,H),(7,9,15)); d=ImageDraw.Draw(img)
           for x in range(W):
-              r=int(7+30*x/W); g=int(9+10*x/W); b=int(15+55*x/W)
-              d.line([(x,0),(x,H)],fill=(r,g,b))
-          d.ellipse([-220,-260,420,380],fill=(46,32,110))
-          d.ellipse([880,300,1420,840],fill=(14,52,92))
-          d.rounded_rectangle([70,70,1130,560],radius=36,outline=(124,92,255),width=3)
+              d.line([(x,0),(x,H)],fill=(int(7+30*x/W),int(9+10*x/W),int(15+55*x/W)))
+          d.ellipse([820,-300,1400,300],fill=(46,32,110))
+          d.rounded_rectangle([50,50,1150,580],radius=36,outline=(124,92,255),width=3)
+          circ=foto.resize((340,340))
+          mask=Image.new('L',(340,340),0); ImageDraw.Draw(mask).ellipse([0,0,340,340],fill=255)
+          img.paste(circ,(90,145),mask)
+          d.ellipse([90,145,430,485],outline=(167,139,250),width=5)
           B='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
           R='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-          def center(y,text,font,fill):
-              box=d.textbbox((0,0),text,font=font); w=box[2]-box[0]
-              d.text(((W-w)/2,y),text,font=font,fill=fill)
-          center(115,'LUANA VITORIA',ImageFont.truetype(B,74),(255,255,255))
-          center(220,'Graduanda em Engenharia de Software',ImageFont.truetype(R,40),(199,206,222))
-          center(300,'Análise de Dados | Excel Avançado | IA',ImageFont.truetype(B,38),(167,139,250))
-          center(385,'Em busca de oportunidades em Dados / TI',ImageFont.truetype(R,36),(125,211,252))
-          center(470,'lluavit.github.io/Portf-lio-Luana-Vitoria',ImageFont.truetype(R,28),(154,166,187))
+          d.text((480,130),'LUANA',font=ImageFont.truetype(B,72),fill=(255,255,255))
+          d.text((480,210),'VITORIA',font=ImageFont.truetype(B,72),fill=(167,139,250))
+          d.text((480,315),'Graduanda em Engenharia',font=ImageFont.truetype(R,34),fill=(199,206,222))
+          d.text((480,360),'de Software - Estácio',font=ImageFont.truetype(R,34),fill=(199,206,222))
+          d.text((480,425),'Análise de Dados | Excel',font=ImageFont.truetype(B,32),fill=(125,211,252))
+          d.text((480,465),'Avançado | IA',font=ImageFont.truetype(B,32),fill=(125,211,252))
           img.save('capa.png')
-          print('capa.png gerada')
+          print('capa.png e foto.png geradas')
           PY
-      - name: Commitar capa
+          rm foto-original.png
+      - name: Commitar capa e foto
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add capa.png
-          git diff --cached --quiet || git commit -m 'Atualiza capa.png com acentos e headline do LinkedIn'
+          git add capa.png foto.png
+          git diff --cached --quiet || git commit -m 'Adiciona foto de perfil e capa com foto para LinkedIn'
+          git pull --rebase origin main || true
           git push
