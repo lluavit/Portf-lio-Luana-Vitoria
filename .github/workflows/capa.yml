@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Gerar capa.png e foto.png
+      - name: Gerar capa.png e foto.png com a foto de perfil correta
         run: |
           python3 -m pip install --quiet pillow
-          curl -sL 'https://avatars.githubusercontent.com/u/291779788?v=4&s=800' -o foto-original.png
+          curl -sL 'https://github.com/lluavit.png?size=800' -o foto-original.png
           python3 << 'PY'
           from PIL import Image, ImageDraw, ImageFont
           foto=Image.open('foto-original.png').convert('RGB')
@@ -39,7 +39,7 @@ jobs:
           d.text((480,425),'Análise de Dados | Excel',font=ImageFont.truetype(B,32),fill=(125,211,252))
           d.text((480,465),'Avançado | IA',font=ImageFont.truetype(B,32),fill=(125,211,252))
           img.save('capa.png')
-          print('capa.png e foto.png geradas')
+          print('capa.png e foto.png geradas com foto correta')
           PY
           rm foto-original.png
       - name: Commitar capa e foto
@@ -47,6 +47,6 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add capa.png foto.png
-          git diff --cached --quiet || git commit -m 'Adiciona foto de perfil e capa com foto para LinkedIn'
+          git diff --cached --quiet || git commit -m 'Corrige foto de perfil na capa e foto.png'
           git pull --rebase origin main || true
           git push
