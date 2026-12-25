@@ -92,7 +92,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 22px;text-align:c
 </section>
 <section id="sobre" class="reveal"><p class="kicker">Sobre</p><h2>Sobre mim</h2>
 <p class="lead">Tive experiência na área administrativa, onde usei Excel avançado para organizar informações e apoiar rotinas. Sou graduanda em Engenharia de Software na Estácio e tenho conhecimentos básicos em Python, HTML, CSS e JavaScript, além de usar ferramentas de Inteligência Artificial nos estudos.</p>
-<p class="muted" style="margin-top:14px;max-width:760px">Estou expandindo meus conhecimentos em análise de dados e Power BI para aplicar o que já sei e continuar evoluindo. Sou torcedora do Corinthians — preto e branco, com orgulho. ⚫⚪</p></section>
+<p class="muted" style="margin-top:14px;max-width:760px">Estou expandindo meus conhecimentos em análise de dados e Power BI para aplicar o que já sei e continuar evoluindo.</p></section>
 <section id="habilidades" class="reveal"><p class="kicker">Competências</p><h2>Minhas competências</h2>
 <div class="card">
 <div class="skill"><div class="skilltop"><span>Microsoft Excel</span><span class="level">Avançado</span></div><div class="bar"><div class="fill" data-w="90"></div></div></div>
@@ -104,7 +104,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 22px;text-align:c
 </div></section>
 <section id="projetos"><p class="kicker">Projetos</p><h2>Clique e veja no GitHub</h2>
 <div class="grid">
-<a class="card reveal" href="https://github.com/lluavit/Corinthians-analytics" target="_blank" rel="noopener"><h3>⚫⚪ Corinthians Analytics</h3><p class="muted">Projeto de análise de dados sobre o Corinthians, unindo o time do coração (preto e branco) aos estudos de dados.</p><span class="tag">Análise de dados</span><span class="tag">Corinthians</span><span class="arrow">Abrir no GitHub ↗</span></a>
+<a class="card reveal" href="https://github.com/lluavit/Corinthians-analytics" target="_blank" rel="noopener"><h3>⚫⚪ Corinthians Analytics</h3><p class="muted">Projeto de análise de dados sobre o Corinthians.</p><span class="tag">Análise de dados</span><span class="tag">Corinthians</span><span class="arrow">Abrir no GitHub ↗</span></a>
 <a class="card reveal" href="https://github.com/lluavit/Python" target="_blank" rel="noopener"><h3>🐍 Estudos de Python</h3><p class="muted">Exercícios e estudos de Python em nível básico, em evolução contínua.</p><span class="tag">Python básico</span><span class="tag">Estudos</span><span class="arrow">Abrir no GitHub ↗</span></a>
 <a class="card reveal" href="https://github.com/lluavit/Trabalho-UC2" target="_blank" rel="noopener"><h3>🛵 Delivery Web</h3><p class="muted">Projeto de estudos (não é projeto de graduação): aplicação web de delivery para praticar desenvolvimento web.</p><span class="tag">Projeto de estudos</span><span class="tag">HTML/CSS/JS básicos</span><span class="arrow">Abrir no GitHub ↗</span></a>
 </div></section>
@@ -121,8 +121,8 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 22px;text-align:c
 <button id="top" aria-label="Voltar ao topo">↑</button>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const words=['Excel avançado','análise de dados','Power BI','Python básico','Inteligência Artificial'];let wi=0,ci=words[0].length,del=true;const el=document.getElementById('typed');
-(function type(){const w=words[wi];el.textContent=w.slice(0,ci);if(del){ci--;if(ci===0){del=false;wi=(wi+1)%words.length}}else{ci++;if(ci===words[wi].length){del=true;setTimeout(type,1800);return}}setTimeout(type,del?38:75)})();
+const words=['Excel Avançado','Power BI','Python básico','Inteligência Artificial'];let wi=0,ci=0,del=false;const el=document.getElementById('typed');
+(function type(){const w=words[wi];el.textContent=w.substring(0,ci);let wait=del?38:80;if(!del&&ci===w.length){del=true;wait=2000}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;wait=350}else{ci+=del?-1:1}setTimeout(type,wait)})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
 const topBtn=document.getElementById('top');
