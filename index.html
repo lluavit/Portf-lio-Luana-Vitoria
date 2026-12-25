@@ -79,7 +79,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 22px;text-align:c
 
 <h1>Olá, eu sou<br><span class="grad">Luana Vitoria</span></h1>
 
-<p class="lead" style="margin-top:14px">Graduanda em Engenharia de Software na Estácio, com experiência administrativa anterior. Meu foco de estudo é <strong id="typed">Excel avançado</strong>.</p>
+<p class="lead" style="margin-top:14px">Graduanda em Engenharia de Software na Estácio. Meu foco de estudo é análise de dados, com <strong id="typed">Excel avançado</strong>.</p>
 <div class="btns"><a class="btn primary" href="#projetos">Ver projetos ↓</a><a class="btn" href="https://www.linkedin.com/in/luana-vitoria" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/lluavit" target="_blank" rel="noopener">GitHub ↗</a></div>
 </div>
 <img class="foto" src="./foto.png" alt="Foto de perfil de Luana Vitoria" width="300" height="300">
@@ -121,7 +121,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 22px;text-align:c
 <button id="top" aria-label="Voltar ao topo">↑</button>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const words=['Excel Avançado','Power BI','Python básico','Inteligência Artificial'];let wi=0,ci=0,del=false;const el=document.getElementById('typed');
+const words=['Excel avançado','Python básico','Power BI em desenvolvimento'];let wi=0,ci=0,del=false;const el=document.getElementById('typed');
 (function type(){const w=words[wi];el.textContent=w.substring(0,ci);let wait=del?38:80;if(!del&&ci===w.length){del=true;wait=2000}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;wait=350}else{ci+=del?-1:1}setTimeout(type,wait)})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(n=>io.observe(n));
