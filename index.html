@@ -69,14 +69,13 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.08);margin-top:8
 </head>
 <body>
 <div id="progress"></div><div class="glow"></div>
-<header><nav><a class="logo" href="#inicio">Luana <span>Vitoria</span></a><div class="links"><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#competencias">Competências</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></div></nav></header>
+<header><nav><a class="logo" href="#inicio">Luana <span>Vitoria</span></a></nav></header>
 <main id="inicio">
 <section class="hero">
 <div>
-<span class="badge"><span class="dot"></span> Graduanda em Engenharia de Software — Estácio</span>
+<span class="badge"><span class="dot"></span> Em busca de estágio em Dados e TI</span>
 <h1>Luana <span class="grad">Vitoria</span></h1>
-<p class="headline">Graduanda em Engenharia de Software com foco em análise de dados e Excel avançado</p>
-<p class="lead">Experiência administrativa anterior e conhecimentos em <strong id="typed">Excel avançado</strong>, buscando evoluir em dados e tecnologia.</p>
+<p class="lead">Graduanda em Engenharia de Software na Estácio. Meu foco de estudo é <strong id="typed">Python básico</strong>strong>.</p>p>
 <div class="btns"><a class="btn primary" href="#projetos">Ver projetos ↓</a><a class="btn" href="https://github.com/lluavit" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/luana-vitoria" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </div>
 <img class="foto" src="foto.png" alt="Foto de Luana Vitoria">
@@ -107,15 +106,15 @@ footer{position:relative;border-top:1px solid rgba(255,255,255,.08);margin-top:8
 <div><p class="when">Experiência anterior — até dezembro de 2026</p><h3>Auxiliar administrativo</h3><p class="muted">Última experiência como auxiliar administrativo, com organização de informações e rotinas em planilhas de Excel avançado.</p></div>
 <div><p class="when">Graduação em andamento</p><h3>Engenharia de Software — Estácio</h3><p class="muted">Formação em andamento, com estudos voltados a dados e desenvolvimento de software.</p></div>
 <div><p class="when">Estudos e prática</p><h3>Em desenvolvimento</h3><p class="muted">Projetos em análise de dados, Python básico e desenvolvimento web para praticar e registrar a evolução.</p></div>
-<div><p class="when">Objetivo</p><h3>Próximos passos</h3><p class="muted">Meu objetivo é conquistar uma oportunidade de estágio em Dados ou TI, onde eu possa aplicar na prática meus conhecimentos em Excel e análise de dados, aprender com a equipe e continuar evoluindo profissionalmente. Power BI em desenvolvimento.</p></div>
+<div><p class="when">Objetivo</p><h3>Evoluir em dados e TI</h3><p class="muted">Meu objetivo é conquistar uma oportunidade de estágio em Dados ou TI, onde eu possa aplicar na prática meus conhecimentos em Excel e análise de dados, aprender com a equipe e continuar evoluindo profissionalmente. Busco contribuir com organização, dedicação e aprendizado contínuo, fortalecendo minhas habilidades em análise de dados e tecnologia para crescer na área. Em desenvolvimento.</p></div>
 </div></section>
 <section id="contato" class="contact reveal"><p class="kicker">Contato</p><h2>Fale comigo</h2><div class="card"><p class="muted">Envie um e-mail para conversarmos.</p><div class="btns" style="justify-content:center"><a class="btn primary" href="mailto:vitorialuana376@gmail.com">✉️ vitorialuana376@gmail.com</a></div></div></section>
 </main>
-<footer>© <span id="ano"></span> Luana Vitoria — Portfólio profissional</footer>
+<footer>© <span id="ano"></span> Luana Vitoria — Portfólio</footer>
 <button id="top" aria-label="Voltar ao topo">↑</button>
 <script>
 document.getElementById('ano').textContent=new Date().getFullYear();
-const words=['Excel avançado','análise de dados','Python básico'];
+const words=['Python básico','Power BI','Inteligência Artificial','Excel avançado','Análise de dados'];
 const el=document.getElementById('typed');let wi=0,ci=words[0].length,del=false;
 function type(){const w=words[wi];el.textContent=w.slice(0,ci)||'\u00a0';let t=del?42:82;if(!del&&ci===w.length){t=1700;del=true}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;t=350}else ci+=del?-1:1;setTimeout(type,t)}
 setTimeout(type,1700);
