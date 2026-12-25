@@ -1,0 +1,47 @@
+name: Gerar capa do portfolio
+on:
+  push:
+    paths:
+      - '.github/workflows/gerar-capa.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar capa.png 1200x630
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 << 'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          W,H=1200,630
+          img=Image.new('RGB',(W,H),(7,9,15))
+          d=ImageDraw.Draw(img)
+          for x in range(W):
+              r=int(7+30*x/W); g=int(9+10*x/W); b=int(15+55*x/W)
+              d.line([(x,0),(x,H)],fill=(r,g,b))
+          d.ellipse([-220,-260,420,380],fill=(46,32,110))
+          d.ellipse([880,300,1420,840],fill=(14,52,92))
+          d.rounded_rectangle([70,70,1130,560],radius=36,outline=(124,92,255),width=3)
+          B='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          R='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          def center(y,text,font,fill):
+              box=d.textbbox((0,0),text,font=font); w=box[2]-box[0]
+              d.text(((W-w)/2,y),text,font=font,fill=fill)
+          center(120,'LUANA VITORIA',ImageFont.truetype(B,74),(255,255,255))
+          center(225,'Engenharia de Software - Estacio',ImageFont.truetype(R,40),(199,206,222))
+          center(305,'Excel Avancado  |  Python Basico  |  Power BI',ImageFont.truetype(B,36),(167,139,250))
+          center(390,'Em busca de estagio em Dados / TI',ImageFont.truetype(R,38),(125,211,252))
+          center(470,'lluavit.github.io/Portf-lio-Luana-Vitoria',ImageFont.truetype(R,28),(154,166,187))
+          img.save('capa.png')
+          print('capa.png gerada')
+          PY
+      - name: Commitar capa
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add capa.png
+          git diff --cached --quiet || git commit -m 'Adiciona capa.png 1200x630 para Open Graph/LinkedIn'
+          git push
